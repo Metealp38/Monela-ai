@@ -10,103 +10,153 @@
     body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; max-width: 480px; margin-inline: auto; }
     h1 { text-align: center; margin: 4px 0; color: #22d3ee; font-size: 1.7rem; }
     .sub { text-align: center; font-size: 0.8rem; color: #94a3b8; margin-bottom: 10px; }
-    .c-btn { display: block; margin: 0 auto 12px; background: #1e293b; border: 1px solid #22d3ee; color: #22d3ee; padding: 6px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: bold; }
+    .c-btn { display: block; margin: 0 auto 12px; background: #1e293b; border: 1px solid #22d3ee; color: #22d3ee; padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .q-btn { background: #1e293b; border: 1px solid #334155; color: #fff; padding: 12px 6px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
+    .q-btn { background: #1e293b; border: 1px solid #334155; color: #fff; padding: 14px 6px; border-radius: 12px; font-size: 0.82rem; font-weight: bold; cursor: pointer; }
+    .q-btn:active { background: #334155; }
     .box { background: #1e293b; padding: 12px; border-radius: 14px; border: 1px solid #334155; margin-bottom: 12px; }
     textarea { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; border-radius: 10px; padding: 10px; font-size: 0.9rem; height: 70px; }
     .act { display: flex; gap: 8px; margin-top: 10px; }
-    .btn { padding: 12px 8px; border: none; border-radius: 10px; font-weight: bold; font-size: 0.85rem; color: #fff; }
+    .btn { padding: 14px 8px; border: none; border-radius: 10px; font-weight: bold; font-size: 0.88rem; color: #fff; cursor: pointer; }
     .mic { background: #ef4444; width: 38%; }
     .send { background: #6366f1; width: 62%; }
     .card { background: #1e293b; padding: 14px; border-radius: 14px; border: 1px solid #334155; margin-bottom: 12px; }
     .card h3 { margin: 0 0 8px; font-size: 0.95rem; color: #22d3ee; }
     #out { font-size: 0.88rem; line-height: 1.5; white-space: pre-wrap; }
-    .item { font-size: 0.8rem; padding: 8px; background: #0f172a; border-radius: 8px; margin-top: 6px; display: flex; justify-content: space-between; }
+    .item { font-size: 0.8rem; padding: 8px; background: #0f172a; border-radius: 8px; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; }
   </style>
 </head>
 <body>
   <h1>Monela AI</h1>
   <div class="sub">Dokun & Konuş — Kişisel Veri Analistin</div>
-  <button class="c-btn" id="cBtn" onclick="connectAI()">🔑 Tam AI Zekasını Bağla</button>
+  <button type="button" class="c-btn" id="cBtn">🔑 Tam AI Zekasını Bağla</button>
   <div class="grid">
-    <button class="q-btn" onclick="fill('Bugün Matematikten 40 soru çözdüm, 6 yanlışım var.')">📚 Ders Verisi Gir</button>
-    <button class="q-btn" onclick="fill('Bugün yemek için 250 TL harcadım.')">💸 Harcama Gir</button>
-    <button class="q-btn" onclick="fill('Bugün 7 saat uyudum, enerjim yerinde.')">⚡ Günlük Durum</button>
-    <button class="q-btn" onclick="analyzeAll()">📊 Geçmişi Analiz Et</button>
+    <button type="button" class="q-btn" id="b1">📚 Ders Verisi Gir</button>
+    <button type="button" class="q-btn" id="b2">💸 Harcama Gir</button>
+    <button type="button" class="q-btn" id="b3">⚡ Günlük Durum</button>
+    <button type="button" class="q-btn" id="b4">📊 Geçmişi Analiz Et</button>
   </div>
   <div class="box">
     <textarea id="inp" placeholder="Sesle konuş veya veri yaz..."></textarea>
     <div class="act">
-      <button class="btn mic" id="mBtn" onclick="voice()">🎙️ Konuş</button>
-      <button class="btn send" onclick="saveData()">Kaydet & Analiz Et</button>
+      <button type="button" class="btn mic" id="mBtn">🎙️ Konuş</button>
+      <button type="button" class="btn send" id="sBtn">Kaydet & Analiz Et</button>
     </div>
   </div>
   <div class="card"><h3>✨ Monela Analizi</h3><div id="out">Verini gir veya "Geçmişi Analiz Et"e bas!</div></div>
   <div class="card"><h3>🧠 Hafıza (<span id="cnt">0</span>)</h3><div id="logs"></div></div>
+
   <script>
-    let logs = JSON.parse(localStorage.getItem('monela_logs') || '[]');
-    const out = document.getElementById('out'), inp = document.getElementById('inp');
+    var logs = JSON.parse(localStorage.getItem('monela_logs') || '[]');
+    var out = document.getElementById('out');
+    var inp = document.getElementById('inp');
     render();
-    function fill(t) { inp.value = t; }
+
+    document.getElementById('b1').onclick = function() { inp.value = 'Bugün Matematikten 40 soru çözdüm, 6 yanlışım var.'; };
+    document.getElementById('b2').onclick = function() { inp.value = 'Bugün yemek için 250 TL harcadım.'; };
+    document.getElementById('b3').onclick = function() { inp.value = 'Bugün 7 saat uyudum, enerjim yerinde.'; };
+    document.getElementById('b4').onclick = analyzeAll;
+    document.getElementById('sBtn').onclick = saveData;
+    document.getElementById('mBtn').onclick = voice;
+    document.getElementById('cBtn').onclick = connectAI;
+
     async function connectAI() {
-      try { await puter.auth.signIn(); document.getElementById('cBtn').innerText = "✅ AI Bağlandı"; out.innerText = "AI motoru aktif!"; }
-      catch(e) { out.innerText = "Yerleşik analiz motoru aktif!"; }
+      if (typeof puter === 'undefined') {
+        out.innerText = "AI kütüphanesi yüklenemedi ama yerleşik analiz motoru hazır!";
+        return;
+      }
+      try {
+        await puter.auth.signIn();
+        document.getElementById('cBtn').innerText = "✅ AI Bağlandı";
+        out.innerText = "Yapay zeka motoru başarıyla bağlandı!";
+      } catch (e) {
+        out.innerText = "Yerleşik analiz motoru aktif! Verilerini girebilirsin.";
+      }
     }
+
     function voice() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return alert("Tarayıcı desteklemiyor.");
-      const r = new SR(); r.lang = 'tr-TR';
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { alert("Tarayıcın sesle yazmayı desteklemiyor."); return; }
+      var r = new SR();
+      r.lang = 'tr-TR';
       document.getElementById('mBtn').innerText = "Dinliyor...";
-      r.onresult = e => inp.value = e.results[0][0].transcript;
-      r.onend = () => document.getElementById('mBtn').innerText = "🎙️ Konuş";
+      r.onresult = function(e) { inp.value = e.results[0][0].transcript; };
+      r.onend = function() { document.getElementById('mBtn').innerText = "🎙️ Konuş"; };
       r.start();
     }
+
     function localCalc(list, last) {
-      let q=0, w=0, m=0, s=0, sl=[];
-      list.forEach(x => {
-        let t = x.text.toLowerCase();
-        if(t.match(/(\d+)\s*soru/)) q += +RegExp.$1;
-        if(t.match(/(\d+)\s*yanlış/)) w += +RegExp.$1;
-        if(t.match(/(\d+)\s*(tl|lira)/)) m += +RegExp.$1;
-        if(t.match(/(\d+)\s*adım/)) s += +RegExp.$1;
-        if(t.match(/(\d+)\s*saat\s*uyu/)) sl.push(+RegExp.$1);
-      });
-      let res = last ? `📌 Kaydedildi: "${last}"\n\n` : `📊 Genel Özet (${list.length} Kayıt):\n\n`;
-      if(q) res += `📚 Toplam ${q} soru, ${w} yanlış (${(q-w-w*0.25).toFixed(2)} net)\n`;
-      if(m) res += `💸 Toplam Harcama: ${m} TL\n`;
-      if(s) res += `👟 Toplam Adım: ${s}\n`;
-      if(sl.length) res += `😴 Ort. Uyku: ${(sl.reduce((a,b)=>a+b,0)/sl.length).toFixed(1)} saat\n`;
-      if(!q && !m && !s && !sl.length) res += `✨ Verin düzenli olarak hafızaya işlendi!`;
+      var q = 0, w = 0, m = 0, s = 0, sl = [];
+      for (var i = 0; i < list.length; i++) {
+        var t = list[i].text.toLowerCase();
+        var qM = t.match(/(\d+)\s*soru/); if (qM) q += parseInt(qM[1]);
+        var wM = t.match(/(\d+)\s*yanlış/); if (wM) w += parseInt(wM[1]);
+        var mM = t.match(/(\d+)\s*(tl|lira)/); if (mM) m += parseInt(mM[1]);
+        var sM = t.match(/(\d+)\s*adım/); if (sM) s += parseInt(sM[1]);
+        var slM = t.match(/(\d+)\s*saat\s*uyu/); if (slM) sl.push(parseInt(slM[1]));
+      }
+      var res = last ? '📌 Kaydedildi: "' + last + '"\n\n' : '📊 Genel Özet (' + list.length + ' Kayıt):\n\n';
+      if (q > 0) res += '📚 Toplam ' + q + ' soru, ' + w + ' yanlış (' + (q - w - w * 0.25).toFixed(2) + ' net)\n';
+      if (m > 0) res += '💸 Toplam Harcama: ' + m + ' TL\n';
+      if (s > 0) res += '👟 Toplam Adım: ' + s + '\n';
+      if (sl.length > 0) {
+        var sum = 0; for (var j = 0; j < sl.length; j++) sum += sl[j];
+        res += '😴 Ort. Uyku: ' + (sum / sl.length).toFixed(1) + ' saat\n';
+      }
+      if (q === 0 && m === 0 && s === 0 && sl.length === 0) res += '✨ Verin düzenli olarak hafızaya işlendi!';
       return res;
     }
+
     async function saveData() {
-      let v = inp.value.trim(); if(!v) return;
-      let d = new Date().toLocaleDateString('tr-TR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
-      logs.unshift({date:d, text:v}); localStorage.setItem('monela_logs', JSON.stringify(logs));
-      inp.value = ''; render(); out.innerText = "Analiz ediliyor...";
+      var v = inp.value.trim();
+      if (!v) { out.innerText = "Önce veri yaz veya üstteki butonlara dokun!"; return; }
+      var d = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      logs.unshift({ date: d, text: v });
+      localStorage.setItem('monela_logs', JSON.stringify(logs));
+      inp.value = '';
+      render();
+      out.innerText = "Analiz ediliyor...";
       try {
-        if(window.puter && puter.auth.isSignedIn()) {
-          let r = await puter.ai.chat(`Sen Monela AI'sın. Yeni veri: "${v}". Geçmiş: ${JSON.stringify(logs.slice(0,5))}. Kısa Türkçe analiz et.`);
-          out.innerText = typeof r === 'string' ? r : (r?.message?.content || r);
-        } else out.innerText = localCalc(logs, v);
-      } catch(e) { out.innerText = localCalc(logs, v); }
+        if (typeof puter !== 'undefined' && puter.auth.isSignedIn()) {
+          var r = await puter.ai.chat('Sen Monela AI sın. Yeni veri: "' + v + '". Geçmiş: ' + JSON.stringify(logs.slice(0, 5)) + '. Kısa Türkçe analiz et.');
+          out.innerText = typeof r === 'string' ? r : (r.message ? r.message.content : String(r));
+        } else {
+          out.innerText = localCalc(logs, v);
+        }
+      } catch (e) {
+        out.innerText = localCalc(logs, v);
+      }
     }
+
     async function analyzeAll() {
-      if(!logs.length) return out.innerText = "Önce veri gir!";
+      if (logs.length === 0) { out.innerText = "Önce veri gir!"; return; }
       out.innerText = "Tüm geçmiş analiz ediliyor...";
       try {
-        if(window.puter && puter.auth.isSignedIn()) {
-          let r = await puter.ai.chat(`Sen Monela AI'sın. Tüm veriler: ${JSON.stringify(logs)}. Genel durumu 3 kısa maddede Türkçe analiz et.`);
-          out.innerText = typeof r === 'string' ? r : (r?.message?.content || r);
-        } else out.innerText = localCalc(logs);
-      } catch(e) { out.innerText = localCalc(logs); }
+        if (typeof puter !== 'undefined' && puter.auth.isSignedIn()) {
+          var r = await puter.ai.chat('Sen Monela AI sın. Tüm veriler: ' + JSON.stringify(logs) + '. Genel durumu 3 kısa maddede Türkçe analiz et.');
+          out.innerText = typeof r === 'string' ? r : (r.message ? r.message.content : String(r));
+        } else {
+          out.innerText = localCalc(logs, null);
+        }
+      } catch (e) {
+        out.innerText = localCalc(logs, null);
+      }
     }
+
     function render() {
       document.getElementById('cnt').innerText = logs.length;
-      document.getElementById('logs').innerHTML = logs.map((x,i) => `<div class="item"><span><b>${x.date}:</b> ${x.text}</span><span style="color:#ef4444" onclick="del(${i})">✕</span></div>`).join('');
+      var html = '';
+      for (var i = 0; i < logs.length; i++) {
+        html += '<div class="item"><span><b>' + logs[i].date + ':</b> ' + logs[i].text + '</span><span style="color:#ef4444;padding:4px 8px;cursor:pointer;" onclick="del(' + i + ')">✕</span></div>';
+      }
+      document.getElementById('logs').innerHTML = html;
     }
-    function del(i) { logs.splice(i,1); localStorage.setItem('monela_logs', JSON.stringify(logs)); render(); }
+
+    function del(i) {
+      logs.splice(i, 1);
+      localStorage.setItem('monela_logs', JSON.stringify(logs));
+      render();
+    }
   </script>
 </body>
 </html>
