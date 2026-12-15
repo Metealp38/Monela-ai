@@ -4,46 +4,43 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Monela AI</title>
-  <script src="https://puter.com"></script>
   <style>
     * { box-sizing: border-box; font-family: sans-serif; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; max-width: 480px; margin-inline: auto; }
     h1 { text-align: center; margin: 4px 0; color: #22d3ee; font-size: 1.7rem; }
-    .sub { text-align: center; font-size: 0.8rem; color: #94a3b8; margin-bottom: 10px; }
-    .c-btn { display: block; margin: 0 auto 12px; background: #1e293b; border: 1px solid #22d3ee; color: #22d3ee; padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
+    .sub { text-align: center; font-size: 0.8rem; color: #94a3b8; margin-bottom: 12px; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .q-btn { background: #1e293b; border: 1px solid #334155; color: #fff; padding: 14px 6px; border-radius: 12px; font-size: 0.82rem; font-weight: bold; cursor: pointer; }
+    .q-btn { background: #1e293b; border: 1px solid #334155; color: #fff; padding: 12px 6px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
     .q-btn:active { background: #334155; }
     .box { background: #1e293b; padding: 12px; border-radius: 14px; border: 1px solid #334155; margin-bottom: 12px; }
     textarea { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; border-radius: 10px; padding: 10px; font-size: 0.9rem; height: 70px; }
     .act { display: flex; gap: 8px; margin-top: 10px; }
-    .btn { padding: 14px 8px; border: none; border-radius: 10px; font-weight: bold; font-size: 0.88rem; color: #fff; cursor: pointer; }
+    .btn { padding: 13px 8px; border: none; border-radius: 10px; font-weight: bold; font-size: 0.85rem; color: #fff; cursor: pointer; }
     .mic { background: #ef4444; width: 38%; }
     .send { background: #6366f1; width: 62%; }
     .card { background: #1e293b; padding: 14px; border-radius: 14px; border: 1px solid #334155; margin-bottom: 12px; }
     .card h3 { margin: 0 0 8px; font-size: 0.95rem; color: #22d3ee; }
-    #out { font-size: 0.88rem; line-height: 1.5; white-space: pre-wrap; }
+    #out { font-size: 0.88rem; line-height: 1.55; white-space: pre-wrap; }
     .item { font-size: 0.8rem; padding: 8px; background: #0f172a; border-radius: 8px; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; }
   </style>
 </head>
 <body>
   <h1>Monela AI</h1>
-  <div class="sub">Dokun & Konuş — Kişisel Veri Analistin</div>
-  <button type="button" class="c-btn" id="cBtn">🔑 Tam AI Zekasını Bağla</button>
+  <div class="sub">Dokun & Konuş — Akıllı Veri Analistin</div>
   <div class="grid">
     <button type="button" class="q-btn" id="b1">📚 Ders Verisi Gir</button>
-    <button type="button" class="q-btn" id="b2">💸 Harcama Gir</button>
-    <button type="button" class="q-btn" id="b3">⚡ Günlük Durum</button>
+    <button type="button" class="q-btn" id="b2">💪 Spor / Aktivite</button>
+    <button type="button" class="q-btn" id="b3">💸 Harcama Gir</button>
     <button type="button" class="q-btn" id="b4">📊 Geçmişi Analiz Et</button>
   </div>
   <div class="box">
-    <textarea id="inp" placeholder="Sesle konuş veya veri yaz..."></textarea>
+    <textarea id="inp" placeholder="Sesle konuş veya veri yaz... (Örn: 2 saat spor yaptım)"></textarea>
     <div class="act">
       <button type="button" class="btn mic" id="mBtn">🎙️ Konuş</button>
       <button type="button" class="btn send" id="sBtn">Kaydet & Analiz Et</button>
     </div>
   </div>
-  <div class="card"><h3>✨ Monela Analizi</h3><div id="out">Verini gir veya "Geçmişi Analiz Et"e bas!</div></div>
+  <div class="card"><h3>✨ Monela Analizi</h3><div id="out">Verini gir veya "Geçmişi Analiz Et"e bas, hem hesaplayayım hem yorumlayayım!</div></div>
   <div class="card"><h3>🧠 Hafıza (<span id="cnt">0</span>)</h3><div id="logs"></div></div>
 
   <script>
@@ -53,26 +50,11 @@
     render();
 
     document.getElementById('b1').onclick = function() { inp.value = 'Bugün Matematikten 40 soru çözdüm, 6 yanlışım var.'; };
-    document.getElementById('b2').onclick = function() { inp.value = 'Bugün yemek için 250 TL harcadım.'; };
-    document.getElementById('b3').onclick = function() { inp.value = 'Bugün 7 saat uyudum, enerjim yerinde.'; };
+    document.getElementById('b2').onclick = function() { inp.value = 'Bugün 2 saat spor yaptım.'; };
+    document.getElementById('b3').onclick = function() { inp.value = 'Bugün yemek için 250 TL harcadım.'; };
     document.getElementById('b4').onclick = analyzeAll;
     document.getElementById('sBtn').onclick = saveData;
     document.getElementById('mBtn').onclick = voice;
-    document.getElementById('cBtn').onclick = connectAI;
-
-    async function connectAI() {
-      if (typeof puter === 'undefined') {
-        out.innerText = "AI kütüphanesi yüklenemedi ama yerleşik analiz motoru hazır!";
-        return;
-      }
-      try {
-        await puter.auth.signIn();
-        document.getElementById('cBtn').innerText = "✅ AI Bağlandı";
-        out.innerText = "Yapay zeka motoru başarıyla bağlandı!";
-      } catch (e) {
-        out.innerText = "Yerleşik analiz motoru aktif! Verilerini girebilirsin.";
-      }
-    }
 
     function voice() {
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -85,26 +67,36 @@
       r.start();
     }
 
-    function localCalc(list, last) {
-      var q = 0, w = 0, m = 0, s = 0, sl = [];
+    function localStats(list) {
+      var q = 0, w = 0, m = 0, s = 0, sp = 0, st = 0, sl = [];
       for (var i = 0; i < list.length; i++) {
         var t = list[i].text.toLowerCase();
         var qM = t.match(/(\d+)\s*soru/); if (qM) q += parseInt(qM[1]);
         var wM = t.match(/(\d+)\s*yanlış/); if (wM) w += parseInt(wM[1]);
         var mM = t.match(/(\d+)\s*(tl|lira)/); if (mM) m += parseInt(mM[1]);
         var sM = t.match(/(\d+)\s*adım/); if (sM) s += parseInt(sM[1]);
+        var spM = t.match(/(\d+)\s*saat\s*spor/); if (spM) sp += parseInt(spM[1]);
+        var stM = t.match(/(\d+)\s*saat\s*(ders|çalış)/); if (stM) st += parseInt(stM[1]);
         var slM = t.match(/(\d+)\s*saat\s*uyu/); if (slM) sl.push(parseInt(slM[1]));
       }
-      var res = last ? '📌 Kaydedildi: "' + last + '"\n\n' : '📊 Genel Özet (' + list.length + ' Kayıt):\n\n';
-      if (q > 0) res += '📚 Toplam ' + q + ' soru, ' + w + ' yanlış (' + (q - w - w * 0.25).toFixed(2) + ' net)\n';
-      if (m > 0) res += '💸 Toplam Harcama: ' + m + ' TL\n';
-      if (s > 0) res += '👟 Toplam Adım: ' + s + '\n';
+      var lines = [];
+      if (q > 0) lines.push('📚 Ders: ' + q + ' soru, ' + w + ' yanlış (' + (q - w - w * 0.25).toFixed(2) + ' net)');
+      if (st > 0) lines.push('⏱️ Çalışma Süresi: ' + st + ' saat');
+      if (sp > 0) lines.push('💪 Spor: Toplam ' + sp + ' saat');
+      if (m > 0) lines.push('💸 Harcama: Toplam ' + m + ' TL');
+      if (s > 0) lines.push('👟 Hareket: ' + s + ' adım');
       if (sl.length > 0) {
         var sum = 0; for (var j = 0; j < sl.length; j++) sum += sl[j];
-        res += '😴 Ort. Uyku: ' + (sum / sl.length).toFixed(1) + ' saat\n';
+        lines.push('😴 Ort. Uyku: ' + (sum / sl.length).toFixed(1) + ' saat');
       }
-      if (q === 0 && m === 0 && s === 0 && sl.length === 0) res += '✨ Verin düzenli olarak hafızaya işlendi!';
-      return res;
+      return lines.join('\n');
+    }
+
+    async function askFreeAI(promptText) {
+      var url = 'https://pollinations.ai' + encodeURIComponent(promptText) + '?model=openai';
+      var res = await fetch(url);
+      if (!res.ok) throw new Error('AI hata');
+      return await res.text();
     }
 
     async function saveData() {
@@ -115,31 +107,29 @@
       localStorage.setItem('monela_logs', JSON.stringify(logs));
       inp.value = '';
       render();
-      out.innerText = "Analiz ediliyor...";
+
+      var stats = localStats(logs);
+      out.innerText = (stats ? stats + '\n\n' : '') + '🤖 Monela yorumluyor...';
+
       try {
-        if (typeof puter !== 'undefined' && puter.auth.isSignedIn()) {
-          var r = await puter.ai.chat('Sen Monela AI sın. Yeni veri: "' + v + '". Geçmiş: ' + JSON.stringify(logs.slice(0, 5)) + '. Kısa Türkçe analiz et.');
-          out.innerText = typeof r === 'string' ? r : (r.message ? r.message.content : String(r));
-        } else {
-          out.innerText = localCalc(logs, v);
-        }
+        var p = 'Sen Monela AI adında samimi, zeki bir kişisel asistansın. Kullanıcı az önce şu veriyi girdi: "' + v + '". Geçmiş kayıtları: ' + JSON.stringify(logs.slice(0, 5)) + '. Bu yeni veriyi (spor, ders, uyku, harcama vb. ne olursa olsun) 2-3 cümleyle samimi ve motive edici şekilde Türkçe analiz et.';
+        var aiText = await askFreeAI(p);
+        out.innerText = (stats ? '📊 Sayısal Özet:\n' + stats + '\n\n' : '') + '💬 Monela Yorumu:\n' + aiText;
       } catch (e) {
-        out.innerText = localCalc(logs, v);
+        out.innerText = stats ? '📊 Sayısal Özet:\n' + stats : '📌 "' + v + '" hafızaya kaydedildi!';
       }
     }
 
     async function analyzeAll() {
       if (logs.length === 0) { out.innerText = "Önce veri gir!"; return; }
-      out.innerText = "Tüm geçmiş analiz ediliyor...";
+      var stats = localStats(logs);
+      out.innerText = (stats ? '📊 Genel İstatistiklerin:\n' + stats + '\n\n' : '') + '🤖 Tüm geçmişin yapay zeka ile analiz ediliyor...';
       try {
-        if (typeof puter !== 'undefined' && puter.auth.isSignedIn()) {
-          var r = await puter.ai.chat('Sen Monela AI sın. Tüm veriler: ' + JSON.stringify(logs) + '. Genel durumu 3 kısa maddede Türkçe analiz et.');
-          out.innerText = typeof r === 'string' ? r : (r.message ? r.message.content : String(r));
-        } else {
-          out.innerText = localCalc(logs, null);
-        }
+        var p = 'Sen Monela AI sın. Kullanıcının tüm kayıtları: ' + JSON.stringify(logs) + '. Bu kayıtlardaki spor, uyku, ders, adım veya harcama verilerini değerlendirip kullanıcıya 3 kısa maddede Türkçe gelişim analizi yap.';
+        var aiText = await askFreeAI(p);
+        out.innerText = (stats ? '📊 Genel İstatistiklerin:\n' + stats + '\n\n' : '') + '💬 Monela Genel Analizi:\n' + aiText;
       } catch (e) {
-        out.innerText = localCalc(logs, null);
+        out.innerText = stats || 'Kayıtların incelendi, düzenli veri girmeye devam et!';
       }
     }
 
