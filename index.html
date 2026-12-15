@@ -3,161 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="google" content="notranslate" />
-  <title>Monela AI — Kişisel Akıllı Asistanın</title>
+  <title>Monela AI</title>
   <script src="https://puter.com"></script>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --primary: #6366f1; --accent: #22d3ee; --text: #f8fafc; }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; max-width: 480px; margin-inline: auto; }
-    header { text-align: center; padding: 8px 0 14px; }
-    header h1 { margin: 0; font-size: 1.7rem; background: linear-gradient(90deg, var(--accent), var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    header p { margin: 4px 0 10px; font-size: 0.8rem; color: #94a3b8; }
-    .status-bar { display: flex; justify-content: center; margin-bottom: 12px; }
-    .connect-btn { background: #1e293b; border: 1px solid var(--accent); color: var(--accent); padding: 6px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
-    .connect-btn.connected { border-color: #10b981; color: #10b981; }
-    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .quick-btn { background: var(--card); border: 1px solid #334155; color: var(--text); padding: 12px 6px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-align: center; touch-action: manipulation; }
-    .quick-btn:active { transform: scale(0.95); border-color: var(--accent); }
-    .input-box { background: var(--card); padding: 12px; border-radius: 14px; border: 1px solid #334155; margin-bottom: 12px; }
-    textarea { width: 100%; background: #0f172a; border: 1px solid #334155; color: var(--text); border-radius: 10px; padding: 10px; font-size: 0.9rem; resize: none; height: 70px; display: block; }
-    .actions { display: flex; gap: 8px; margin-top: 10px; }
-    button.main { padding: 12px 8px; border: none; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; touch-action: manipulation; }
-    .btn-mic { background: #ef4444; color: white; width: 38%; }
-    .btn-mic.listening { animation: pulse 1s infinite; background: #b91c1c; }
-    .btn-send { background: linear-gradient(90deg, var(--primary), #4f46e5); color: white; width: 62%; }
-    .card { background: var(--card); padding: 14px; border-radius: 14px; border: 1px solid #334155; margin-bottom: 12px; }
-    .card h3 { margin: 0 0 8px; font-size: 0.95rem; color: var(--accent); }
-    #ai-output { font-size: 0.88rem; line-height: 1.55; white-space: pre-wrap; color: #e2e8f0; }
-    .log-item { font-size: 0.8rem; padding: 8px; background: #0f172a; border-radius: 8px; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    * { box-sizing: border-box; font-family: sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; max-width: 480px; margin-inline: auto; }
+    h1 { text-align: center; margin: 4px 0; color: #22d3ee; font-size: 1.7rem; }
+    .sub { text-align: center; font-size: 0.8rem; color: #94a3b8; margin-bottom: 10px; }
+    .c-btn { display: block; margin: 0 auto 12px; background: #1e293b; border: 1px solid #22d3ee; color: #22d3ee; padding: 6px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: bold; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .q-btn { background: #1e293b; border: 1px solid #334155; color: #fff; padding: 12px 6px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
+    .box { background: #1e293b; padding: 12px; border-radius: 14px; border: 1px solid #334155; margin-bottom: 12px; }
+    textarea { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; border-radius: 10px; padding: 10px; font-size: 0.9rem; height: 70px; }
+    .act { display: flex; gap: 8px; margin-top: 10px; }
+    .btn { padding: 12px 8px; border: none; border-radius: 10px; font-weight: bold; font-size: 0.85rem; color: #fff; }
+    .mic { background: #ef4444; width: 38%; }
+    .send { background: #6366f1; width: 62%; }
+    .card { background: #1e293b; padding: 14px; border-radius: 14px; border: 1px solid #334155; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 8px; font-size: 0.95rem; color: #22d3ee; }
+    #out { font-size: 0.88rem; line-height: 1.5; white-space: pre-wrap; }
+    .item { font-size: 0.8rem; padding: 8px; background: #0f172a; border-radius: 8px; margin-top: 6px; display: flex; justify-content: space-between; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Monela AI</h1>
-    <p>Dokun & Konuş — Kişisel Veri Analistin</p>
-    <div class="status-bar">
-      <button type="button" class="connect-btn" id="connectBtn">🔑 Tam AI Zekasını Bağla (Ücretsiz)</button>
-    </div>
-  </header>
-
-  <div class="quick-grid">
-    <button type="button" class="quick-btn" id="btn-ders">📚 Ders Verisi Gir</button>
-    <button type="button" class="quick-btn" id="btn-harcama">💸 Harcama Gir</button>
-    <button type="button" class="quick-btn" id="btn-durum">⚡ Günlük Durum</button>
-    <button type="button" class="quick-btn" id="btn-analiz">📊 Geçmişi Analiz Et</button>
+  <h1>Monela AI</h1>
+  <div class="sub">Dokun & Konuş — Kişisel Veri Analistin</div>
+  <button class="c-btn" id="cBtn" onclick="connectAI()">🔑 Tam AI Zekasını Bağla</button>
+  <div class="grid">
+    <button class="q-btn" onclick="fill('Bugün Matematikten 40 soru çözdüm, 6 yanlışım var.')">📚 Ders Verisi Gir</button>
+    <button class="q-btn" onclick="fill('Bugün yemek için 250 TL harcadım.')">💸 Harcama Gir</button>
+    <button class="q-btn" onclick="fill('Bugün 7 saat uyudum, enerjim yerinde.')">⚡ Günlük Durum</button>
+    <button class="q-btn" onclick="analyzeAll()">📊 Geçmişi Analiz Et</button>
   </div>
-
-  <div class="input-box">
-    <textarea id="userInput" placeholder="Sesle konuş veya tek dokunuşla veri gir..."></textarea>
-    <div class="actions">
-      <button type="button" class="main btn-mic" id="micBtn">🎙️ Konuş</button>
-      <button type="button" class="main btn-send" id="sendBtn">Kaydet & Analiz Et</button>
+  <div class="box">
+    <textarea id="inp" placeholder="Sesle konuş veya veri yaz..."></textarea>
+    <div class="act">
+      <button class="btn mic" id="mBtn" onclick="voice()">🎙️ Konuş</button>
+      <button class="btn send" onclick="saveData()">Kaydet & Analiz Et</button>
     </div>
   </div>
-
-  <div class="card">
-    <h3>✨ Monela Analizi</h3>
-    <div id="ai-output">Merhaba! Üstten "Tam AI Zekasını Bağla"ya basabilir veya doğrudan veri girip anında analiz alabilirsin.</div>
-  </div>
-
-  <div class="card">
-    <h3>🧠 Monela Hafızası (<span id="count">0</span> Kayıt)</h3>
-    <div id="logs"></div>
-  </div>
-
+  <div class="card"><h3>✨ Monela Analizi</h3><div id="out">Verini gir veya "Geçmişi Analiz Et"e bas!</div></div>
+  <div class="card"><h3>🧠 Hafıza (<span id="cnt">0</span>)</h3><div id="logs"></div></div>
   <script>
     let logs = JSON.parse(localStorage.getItem('monela_logs') || '[]');
-    let recognition = null, isListening = false;
-    const userInput = document.getElementById('userInput'), aiOutput = document.getElementById('ai-output'), micBtn = document.getElementById('micBtn'), connectBtn = document.getElementById('connectBtn');
-
-    renderLogs();
-    try { if (window.puter && puter.auth.isSignedIn()) { connectBtn.innerText = "✅ Tam AI Zekası Aktif"; connectBtn.classList.add('connected'); } } catch (e) {}
-
-    connectBtn.addEventListener('click', async () => {
-      try {
-        await puter.auth.signIn();
-        connectBtn.innerText = "✅ Tam AI Zekası Aktif";
-        connectBtn.classList.add('connected');
-        aiOutput.innerText = "Harika! Yapay zeka motoru başarıyla bağlandı.";
-      } catch (e) {
-        aiOutput.innerText = "Yerleşik akıllı analiz motoru aktif! Verilerini girebilirsin.";
-      }
-    });
-
-    document.getElementById('btn-ders').addEventListener('click', () => userInput.value = 'Bugün Matematikten 40 soru çözdüm, 6 yanlışım var.');
-    document.getElementById('btn-harcama').addEventListener('click', () => userInput.value = 'Bugün yemek ve ulaşım için toplam 250 TL harcadım.');
-    document.getElementById('btn-durum').addEventListener('click', () => userInput.value = 'Bugün 7 saat uyudum, enerjim yerinde ama biraz odak eksiğim var.');
-    document.getElementById('btn-analiz').addEventListener('click', analyzeHistory);
-    document.getElementById('sendBtn').addEventListener('click', processData);
-    micBtn.addEventListener('click', toggleVoice);
-
-    function toggleVoice() {
+    const out = document.getElementById('out'), inp = document.getElementById('inp');
+    render();
+    function fill(t) { inp.value = t; }
+    async function connectAI() {
+      try { await puter.auth.signIn(); document.getElementById('cBtn').innerText = "✅ AI Bağlandı"; out.innerText = "AI motoru aktif!"; }
+      catch(e) { out.innerText = "Yerleşik analiz motoru aktif!"; }
+    }
+    function voice() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { alert("Tarayıcın sesle yazmayı desteklemiyor."); return; }
-      if (isListening && recognition) { recognition.stop(); return; }
-      recognition = new SR();
-      recognition.lang = 'tr-TR';
-      recognition.onstart = () => { isListening = true; micBtn.classList.add('listening'); micBtn.innerText = "Durdur"; };
-      recognition.onresult = (e) => userInput.value = e.results[0][0].transcript;
-      recognition.onerror = recognition.onend = () => { isListening = false; micBtn.classList.remove('listening'); micBtn.innerText = "🎙️ Konuş"; };
-      recognition.start();
+      if (!SR) return alert("Tarayıcı desteklemiyor.");
+      const r = new SR(); r.lang = 'tr-TR';
+      document.getElementById('mBtn').innerText = "Dinliyor...";
+      r.onresult = e => inp.value = e.results[0][0].transcript;
+      r.onend = () => document.getElementById('mBtn').innerText = "🎙️ Konuş";
+      r.start();
     }
-
-    function smartLocalAnalysis(allLogs, latestText = null) {
-      let q = 0, w = 0, m = 0, s = 0, sl = [];
-      allLogs.forEach(item => {
-        const t = item.text.toLowerCase();
-        const qM = t.match(/(\d+)\s*soru/); if (qM) q += parseInt(qM[1]);
-        const wM = t.match(/(\d+)\s*yanlış/); if (wM) w += parseInt(wM[1]);
-        const mM = t.match(/(\d+)\s*(tl|lira)/); if (mM) m += parseInt(mM[1]);
-        const sM = t.match(/(\d+)\s*adım/); if (sM) s += parseInt(sM[1]);
-        const slM = t.match(/(\d+)\s*saat\s*uyu/); if (slM) sl.push(parseInt(slM[1]));
+    function localCalc(list, last) {
+      let q=0, w=0, m=0, s=0, sl=[];
+      list.forEach(x => {
+        let t = x.text.toLowerCase();
+        if(t.match(/(\d+)\s*soru/)) q += +RegExp.$1;
+        if(t.match(/(\d+)\s*yanlış/)) w += +RegExp.$1;
+        if(t.match(/(\d+)\s*(tl|lira)/)) m += +RegExp.$1;
+        if(t.match(/(\d+)\s*adım/)) s += +RegExp.$1;
+        if(t.match(/(\d+)\s*saat\s*uyu/)) sl.push(+RegExp.$1);
       });
-      let r = latestText ? `📌 Kayıt İşlendi: "${latestText}"\n\n` : `📊 Genel Hafıza Özeti (${allLogs.length} Kayıt):\n\n`;
-      if (q > 0) r += `📚 Ders: ${q} soru, ${w} yanlış (${(q - w - w * 0.25).toFixed(2)} net, %${Math.round(((q - w) / q) * 100)} başarı).\n`;
-      if (m > 0) r += `💸 Harcama: Toplam ${m} TL.\n`;
-      if (s > 0) r += `👟 Hareket: Toplam ${s} adım.\n`;
-      if (sl.length > 0) r += `😴 Uyku Ortalaması: ${(sl.reduce((a, b) => a + b, 0) / sl.length).toFixed(1)} saat.\n`;
-      if (q === 0 && m === 0 && s === 0 && sl.length === 0) r += `✨ Verin hafızaya kaydedildi!`;
-      return r;
+      let res = last ? `📌 Kaydedildi: "${last}"\n\n` : `📊 Genel Özet (${list.length} Kayıt):\n\n`;
+      if(q) res += `📚 Toplam ${q} soru, ${w} yanlış (${(q-w-w*0.25).toFixed(2)} net)\n`;
+      if(m) res += `💸 Toplam Harcama: ${m} TL\n`;
+      if(s) res += `👟 Toplam Adım: ${s}\n`;
+      if(sl.length) res += `😴 Ort. Uyku: ${(sl.reduce((a,b)=>a+b,0)/sl.length).toFixed(1)} saat\n`;
+      if(!q && !m && !s && !sl.length) res += `✨ Verin düzenli olarak hafızaya işlendi!`;
+      return res;
     }
-
-    async function processData() {
-      const input = userInput.value.trim();
-      if (!input) { aiOutput.innerText = "Lütfen önce bir veri yaz veya butonlara dokun!"; return; }
-      const date = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-      logs.unshift({ date, text: input });
-      localStorage.setItem('monela_logs', JSON.stringify(logs));
-      renderLogs();
-      userInput.value = '';
-      aiOutput.innerText = "Monela analiz ediyor...";
+    async function saveData() {
+      let v = inp.value.trim(); if(!v) return;
+      let d = new Date().toLocaleDateString('tr-TR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+      logs.unshift({date:d, text:v}); localStorage.setItem('monela_logs', JSON.stringify(logs));
+      inp.value = ''; render(); out.innerText = "Analiz ediliyor...";
       try {
-        if (window.puter && puter.auth.isSignedIn()) {
-          const res = await puter.ai.chat(`Sen Monela AI'sın. Yeni veri: "${input}". Geçmiş: ${JSON.stringify(logs.slice(0, 5))}. Kısa, motive edici Türkçe analiz et.`);
-          aiOutput.innerText = typeof res === 'string' ? res : (res?.message?.content || res?.toString());
-        } else { aiOutput.innerText = smartLocalAnalysis(logs, input); }
-      } catch (e) { aiOutput.innerText = smartLocalAnalysis(logs, input); }
+        if(window.puter && puter.auth.isSignedIn()) {
+          let r = await puter.ai.chat(`Sen Monela AI'sın. Yeni veri: "${v}". Geçmiş: ${JSON.stringify(logs.slice(0,5))}. Kısa Türkçe analiz et.`);
+          out.innerText = typeof r === 'string' ? r : (r?.message?.content || r);
+        } else out.innerText = localCalc(logs, v);
+      } catch(e) { out.innerText = localCalc(logs, v); }
     }
-
-    async function analyzeHistory() {
-      if (logs.length === 0) { aiOutput.innerText = "Henüz kayıtlı verin yok!"; return; }
-      aiOutput.innerText = "Geçmiş veriler analiz ediliyor...";
+    async function analyzeAll() {
+      if(!logs.length) return out.innerText = "Önce veri gir!";
+      out.innerText = "Tüm geçmiş analiz ediliyor...";
       try {
-        if (window.puter && puter.auth.isSignedIn()) {
-          const res = await puter.ai.chat(`Sen Monela AI'sın. Tüm veriler: ${JSON.stringify(logs)}. Genel durumu 3-4 kısa maddede Türkçe analiz et.`);
-          aiOutput.innerText = typeof res === 'string' ? res : (res?.message?.content || res?.toString());
-        } else { aiOutput.innerText = smartLocalAnalysis(logs); }
-      } catch (e) { aiOutput.innerText = smartLocalAnalysis(logs); }
+        if(window.puter && puter.auth.isSignedIn()) {
+          let r = await puter.ai.chat(`Sen Monela AI'sın. Tüm veriler: ${JSON.stringify(logs)}. Genel durumu 3 kısa maddede Türkçe analiz et.`);
+          out.innerText = typeof r === 'string' ? r : (r?.message?.content || r);
+        } else out.innerText = localCalc(logs);
+      } catch(e) { out.innerText = localCalc(logs); }
     }
-
-    function renderLogs() {
-      document.getElementById('count').innerText = logs.length;
-document.getElementById('logs').innerHTML = logs.map((item, idx) => <div class="log-item"><span><b>${item.date}:</b> ${item.text}</span><span style="color:#ef4444; font-weight:bold; cursor:pointer; padding:4px 8px;" onclick="deleteLog(${idx})">✕</span></div>).join('');
-}
-function deleteLog(idx) {
-logs.splice(idx, 1);
-localStorage.setItem('monela_logs', JSON.stringify(logs));
-renderLogs();
-}
+    function render() {
+      document.getElementById('cnt').innerText = logs.length;
+      document.getElementById('logs').innerHTML = logs.map((x,i) => `<div class="item"><span><b>${x.date}:</b> ${x.text}</span><span style="color:#ef4444" onclick="del(${i})">✕</span></div>`).join('');
+    }
+    function del(i) { logs.splice(i,1); localStorage.setItem('monela_logs', JSON.stringify(logs)); render(); }
+  </script>
+</body>
+</html>
