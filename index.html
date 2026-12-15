@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monela AI — Kişisel Akıllı Asistanın</title>
+  <script src="https://puter.com"></script>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --primary: #6366f1; --accent: #22d3ee; --text: #f8fafc; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; max-width: 500px; margin-inline: auto; }
+    header { text-align: center; padding: 12px 0 20px; }
+    header h1 { margin: 0; font-size: 1.8rem; background: linear-gradient(90deg, var(--accent), var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    header p { margin: 4px 0 0; font-size: 0.85rem; color: #94a3b8; }
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .quick-btn { background: var(--card); border: 1px solid #334155; color: var(--text); padding: 14px 10px; border-radius: 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .quick-btn:active { transform: scale(0.96); border-color: var(--accent); }
+    .input-box { background: var(--card); padding: 14px; border-radius: 16px; border: 1px solid #334155; margin-bottom: 16px; }
+    textarea { width: 100%; background: #0f172a; border: 1px solid #334155; color: var(--text); border-radius: 10px; padding: 10px; font-size: 0.95rem; resize: none; height: 75px; }
+    .actions { display: flex; gap: 8px; margin-top: 10px; }
+    button.main { flex: 1; padding: 12px; border: none; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+    .btn-mic { background: #ef4444; color: white; flex: 0.4; }
+    .btn-mic.listening { animation: pulse 1s infinite; background: #dc2626; }
+    .btn-send { background: linear-gradient(90deg, var(--primary), #4f46e5); color: white; }
+    .card { background: var(--card); padding: 14px; border-radius: 14px; border: 1px solid #334155; margin-bottom: 14px; }
+    .card h3 { margin: 0 0 8px; font-size: 1rem; color: var(--accent); }
+    #ai-output { font-size: 0.92rem; line-height: 1.5; white-space: pre-wrap; color: #e2e8f0; }
+    .log-item { font-size: 0.82rem; padding: 8px; background: #0f172a; border-radius: 8px; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Monela AI</h1>
+    <p>Dokun & Konuş — Kişisel Veri ve Hayat Analistin</p>
+  </header>
+
+  <div class="quick-grid">
+    <button class="quick-btn" onclick="quickFill('Bugün Matematikten 40 soru çözdüm, 6 yanlışım var.')">📚 Ders Verisi Gir</button>
+    <button class="quick-btn" onclick="quickFill('Bugün yemek ve ulaşım için toplam 250 TL harcadım.')">💸 Harcama Gir</button>
+    <button class="quick-btn" onclick="quickFill('Bugün 7 saat uyudum, enerjim yerinde ama biraz odak eksiğim var.')">⚡ Günlük Durum</button>
+    <button class="quick-btn" onclick="analyzeHistory()">📊 Geçmişimi Analiz Et</button>
+  </div>
+
+  <div class="input-box">
+    <textarea id="userInput" placeholder="Sesle konuş veya tek dokunuşla veri gir... (Örn: Fizikten 30 soru çözdüm)"></textarea>
+    <div class="actions">
+      <button class="main btn-mic" id="micBtn" onclick="startVoice()">🎙️ Konuş</button>
+      <button class="main btn-send" onclick="processData()">Kaydet & Analiz Et</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>✨ Monela Analizi</h3>
+    <div id="ai-output">Merhaba! Yukarıdaki butonlara dokunarak veya mikrofonla konuşarak ilk verini gir, hemen analiz edeyim.</div>
+  </div>
+
+  <div class="card">
+    <h3>🧠 Monela Hafızası (<span id="count">0</span> Kayıt)</h3>
+    <div id="logs"></div>
+  </div>
+
+  <script>
+    let logs = JSON.parse(localStorage.getItem('monela_logs') || '[]');
+    renderLogs();
+
+    function quickFill(text) {
+      document.getElementById('userInput').value = text;
+    }
+
+    function startVoice() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Tarayıcın sesle yazmayı desteklemiyor, Chrome kullanmanı öneririm.");
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'tr-TR';
+      const btn = document.getElementById('micBtn');
+      btn.classList.add('listening');
+      btn.innerText = "Dinliyor...";
+
+      recognition.onresult = (event) => {
+        document.getElementById('userInput').value = event.results[0][0].transcript;
+      };
+      recognition.onend = () => {
+        btn.classList.remove('listening');
+        btn.innerText = "🎙️ Konuş";
+      };
+      recognition.start();
+    }
+
+    async function processData() {
+      const input = document.getElementById('userInput').value.trim();
+      if (!input) return;
+
+      const date = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      logs.unshift({ date, text: input });
+      localStorage.setItem('monela_logs', JSON.stringify(logs));
+      renderLogs();
+      document.getElementById('userInput').value = '';
+
+      const out = document.getElementById('ai-output');
+      out.innerText = "Monela verini işliyor ve geçmişinle karşılaştırıyor...";
+
+      const prompt = `Sen Monela AI adında samimi, zeki ve pratik bir kişisel asistansın. Kullanıcının yeni girdiği veri: "${input}". Kullanıcının son kayıtları: ${JSON.stringify(logs.slice(0, 5))}. Bu veriyi kısaca analiz et, varsa gelişim/tasarruf/çalışma tavsiyesi ver. Kısa, motive edici ve maddeler halinde Türkçe yanıtla.`;
+
+      try {
+        const response = await puter.ai.chat(prompt);
+        out.innerText = response;
+      } catch (e) {
+        out.innerText = "Verin hafızaya kaydedildi! Yapay zeka yanıtı için ücretsiz Puter penceresinden giriş onayı gerekebilir.";
+      }
+    }
+
+    async function analyzeHistory() {
+      if (logs.length === 0) {
+        document.getElementById('ai-output').innerText = "Henüz kayıtlı verin yok. Önce bir veri gir!";
+        return;
+      }
+      const out = document.getElementById('ai-output');
+      out.innerText = "Tüm geçmiş verilerin analiz ediliyor...";
+      const prompt = `Sen Monela AI'sın. Kullanıcının tüm geçmiş verileri şunlar: ${JSON.stringify(logs)}. Bu verilere bakarak kullanıcının genel durumunu, güçlü yönlerini ve geliştirmesi gereken alanları 3-4 kısa maddede analiz et.`;
+      try {
+        const response = await puter.ai.chat(prompt);
+        out.innerText = response;
+      } catch (e) {
+        out.innerText = "Analiz sırasında bağlantı hatası oluştu, tekrar dene.";
+      }
+    }
+
+    function renderLogs() {
+      document.getElementById('count').innerText = logs.length;
+      const container = document.getElementById('logs');
+      container.innerHTML = logs.map((item, idx) => `
+        <div class="log-item">
+          <span><b>${item.date}:</b> ${item.text}</span>
+          <span style="color:#ef4444; cursor:pointer; padding-left:8px;" onclick="deleteLog(${idx})">✕</span>
+        </div>
+      `).join('');
+    }
+
+    function deleteLog(idx) {
+      logs.splice(idx, 1);
+      localStorage.setItem('monela_logs', JSON.stringify(logs));
+      renderLogs();
+    }
+  </script>
+</body>
+</html>
