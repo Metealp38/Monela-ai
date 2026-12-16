@@ -1,177 +1,82 @@
 <!DOCTYPE html>
 <html lang="tr" translate="no">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Monela AI</title>
-  <meta name="theme-color" content="#0f172a" />
-  <link id="dyn-icon" rel="icon" type="image/png" />
-  <link id="dyn-manifest" rel="manifest" />
-  <script>
-    (function() {
-      var c = document.createElement('canvas'); c.width = 512; c.height = 512;
-      var ctx = c.getContext('2d');
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 512, 512);
-      var g = ctx.createLinearGradient(0, 0, 512, 512);
-      g.addColorStop(0, '#22d3ee'); g.addColorStop(1, '#6366f1');
-      ctx.strokeStyle = g; ctx.lineWidth = 52; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.beginPath(); ctx.moveTo(130, 370); ctx.lineTo(130, 145); ctx.lineTo(256, 285); ctx.lineTo(382, 145); ctx.lineTo(382, 370); ctx.stroke();
-      ctx.fillStyle = '#22d3ee'; ctx.beginPath(); ctx.arc(256, 105, 24, 0, Math.PI * 2); ctx.fill();
-      var png = c.toDataURL('image/png');
-      document.getElementById('dyn-icon').href = png;
-      var m = {
-        name: "Monela AI", short_name: "Monela AI",
-        start_url: location.href, display: "standalone",
-        background_color: "#0f172a", theme_color: "#0f172a",
-        icons: [{ src: png, sizes: "512x512", type: "image/png" }]
-      };
-      document.getElementById('dyn-manifest').href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(m));
-      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-    })();
-  </script>
-  <style>
-    * { box-sizing: border-box; font-family: sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; max-width: 480px; margin-inline: auto; }
-    h1 { text-align: center; margin: 4px 0; color: #22d3ee; font-size: 1.7rem; }
-    .sub { text-align: center; font-size: 0.8rem; color: #94a3b8; margin-bottom: 12px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .q-btn { background: #1e293b; border: 1px solid #334155; color: #fff; padding: 12px 6px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
-    .q-btn:active { background: #334155; }
-    .box { background: #1e293b; padding: 12px; border-radius: 14px; border: 1px solid #334155; margin-bottom: 12px; }
-    textarea { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; border-radius: 10px; padding: 10px; font-size: 0.9rem; height: 70px; }
-    .act { display: flex; gap: 8px; margin-top: 10px; }
-    .btn { padding: 13px 8px; border: none; border-radius: 10px; font-weight: bold; font-size: 0.85rem; color: #fff; cursor: pointer; }
-    .mic { background: #ef4444; width: 38%; }
-    .send { background: #6366f1; width: 62%; }
-    .card { background: #1e293b; padding: 14px; border-radius: 14px; border: 1px solid #334155; margin-bottom: 12px; }
-    .card h3 { margin: 0 0 8px; font-size: 0.95rem; color: #22d3ee; }
-    #out { font-size: 0.88rem; line-height: 1.55; white-space: pre-wrap; }
-    .item { font-size: 0.8rem; padding: 8px; background: #0f172a; border-radius: 8px; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Monela AI</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0f172a;color:#f8fafc;padding:12px;max-width:480px;margin-inline:auto}
+h1{text-align:center;margin:4px 0;color:#22d3ee;font-size:1.6rem}
+.sub{text-align:center;font-size:.78rem;color:#94a3b8;margin-bottom:10px}
+.card{background:#1e293b;padding:12px;border-radius:14px;border:1px solid #334155;margin-bottom:10px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ch h3{margin:0;font-size:.9rem;color:#22d3ee}
+.eb{background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:4px 8px;border-radius:8px;font-size:.74rem}
+.gr{margin-bottom:8px}
+.gi{display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:3px;color:#cbd5e1}
+.bb{background:#0f172a;height:8px;border-radius:99px;overflow:hidden}
+.bf{height:100%;border-radius:99px;transition:width .4s}
+.fq{background:linear-gradient(90deg,#38bdf8,#6366f1)}
+.fs{background:linear-gradient(90deg,#34d399,#10b981)}
+.fm{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.gf{display:none;gap:5px;margin-top:8px;padding-top:8px;border-top:1px solid #334155}
+.gf input{width:100%;background:#0f172a;border:1px solid #334155;color:#fff;padding:6px;border-radius:8px;font-size:.76rem;text-align:center}
+.gf button{background:#22d3ee;color:#0f172a;border:none;padding:6px 10px;border-radius:8px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.qb{background:#1e293b;border:1px solid #334155;color:#fff;padding:10px 6px;border-radius:12px;font-size:.78rem;font-weight:bold}
+.box{background:#1e293b;padding:10px;border-radius:14px;border:1px solid #334155;margin-bottom:10px}
+textarea{width:100%;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:10px;padding:8px;font-size:.88rem;height:60px}
+.act{display:flex;gap:8px;margin-top:8px}
+.btn{padding:11px 8px;border:none;border-radius:10px;font-weight:bold;font-size:.84rem;color:#fff}
+.mic{background:#ef4444;width:38%}
+.send{background:#6366f1;width:62%}
+#out{font-size:.85rem;line-height:1.45;white-space:pre-wrap}
+.it{font-size:.76rem;padding:7px;background:#0f172a;border-radius:8px;margin-top:5px;display:flex;justify-content:space-between}
+</style>
 </head>
 <body>
-  <h1>Monela AI</h1>
-  <div class="sub">Dokun & Konuş — Akıllı Veri Analistin</div>
-  <div class="grid">
-    <button type="button" class="q-btn" id="b1">📚 Ders Verisi Gir</button>
-    <button type="button" class="q-btn" id="b2">💪 Spor / Aktivite</button>
-    <button type="button" class="q-btn" id="b3">💸 Harcama Gir</button>
-    <button type="button" class="q-btn" id="b4">📊 Geçmişi Analiz Et</button>
-  </div>
-  <div class="box">
-    <textarea id="inp" placeholder="Sesle konuş veya veri yaz... (Örn: 2 saat spor yaptım)"></textarea>
-    <div class="act">
-      <button type="button" class="btn mic" id="mBtn">🎙️ Konuş</button>
-      <button type="button" class="btn send" id="sBtn">Kaydet & Analiz Et</button>
-    </div>
-  </div>
-  <div class="card"><h3>✨ Monela Analizi</h3><div id="out">Verini gir veya "Geçmişi Analiz Et"e bas, hem hesaplayayım hem yorumlayayım!</div></div>
-  <div class="card"><h3>🧠 Hafıza (<span id="cnt">0</span>)</h3><div id="logs"></div></div>
-
-  <script>
-    var logs = JSON.parse(localStorage.getItem('monela_logs') || '[]');
-    var out = document.getElementById('out');
-    var inp = document.getElementById('inp');
-    render();
-
-    document.getElementById('b1').onclick = function() { inp.value = 'Bugün Matematikten 40 soru çözdüm, 6 yanlışım var.'; };
-    document.getElementById('b2').onclick = function() { inp.value = 'Bugün 2 saat spor yaptım.'; };
-    document.getElementById('b3').onclick = function() { inp.value = 'Bugün yemek için 250 TL harcadım.'; };
-    document.getElementById('b4').onclick = analyzeAll;
-    document.getElementById('sBtn').onclick = saveData;
-    document.getElementById('mBtn').onclick = voice;
-
-    function voice() {
-      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { alert("Tarayıcın sesle yazmayı desteklemiyor."); return; }
-      var r = new SR();
-      r.lang = 'tr-TR';
-      document.getElementById('mBtn').innerText = "Dinliyor...";
-      r.onresult = function(e) { inp.value = e.results[0][0].transcript; };
-      r.onend = function() { document.getElementById('mBtn').innerText = "🎙️ Konuş"; };
-      r.start();
-    }
-
-    function localStats(list) {
-      var q = 0, w = 0, m = 0, s = 0, sp = 0, st = 0, sl = [];
-      for (var i = 0; i < list.length; i++) {
-        var t = list[i].text.toLowerCase();
-        var qM = t.match(/(\d+)\s*soru/); if (qM) q += parseInt(qM[1]);
-        var wM = t.match(/(\d+)\s*yanlış/); if (wM) w += parseInt(wM[1]);
-        var mM = t.match(/(\d+)\s*(tl|lira)/); if (mM) m += parseInt(mM[1]);
-        var sM = t.match(/(\d+)\s*adım/); if (sM) s += parseInt(sM[1]);
-        var spM = t.match(/(\d+)\s*saat\s*spor/); if (spM) sp += parseInt(spM[1]);
-        var stM = t.match(/(\d+)\s*saat\s*(ders|çalış)/); if (stM) st += parseInt(stM[1]);
-        var slM = t.match(/(\d+)\s*saat\s*uyu/); if (slM) sl.push(parseInt(slM[1]));
-      }
-      var lines = [];
-      if (q > 0) lines.push('📚 Ders: ' + q + ' soru, ' + w + ' yanlış (' + (q - w - w * 0.25).toFixed(2) + ' net)');
-      if (st > 0) lines.push('⏱️ Çalışma Süresi: ' + st + ' saat');
-      if (sp > 0) lines.push('💪 Spor: Toplam ' + sp + ' saat');
-      if (m > 0) lines.push('💸 Harcama: Toplam ' + m + ' TL');
-      if (s > 0) lines.push('👟 Hareket: ' + s + ' adım');
-      if (sl.length > 0) {
-        var sum = 0; for (var j = 0; j < sl.length; j++) sum += sl[j];
-        lines.push('😴 Ort. Uyku: ' + (sum / sl.length).toFixed(1) + ' saat');
-      }
-      return lines.join('\n');
-    }
-
-    async function askFreeAI(promptText) {
-      var url = 'https://pollinations.ai' + encodeURIComponent(promptText) + '?model=openai';
-      var res = await fetch(url);
-      if (!res.ok) throw new Error('AI hata');
-      return await res.text();
-    }
-
-    async function saveData() {
-      var v = inp.value.trim();
-      if (!v) { out.innerText = "Önce veri yaz veya üstteki butonlara dokun!"; return; }
-      var d = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-      logs.unshift({ date: d, text: v });
-      localStorage.setItem('monela_logs', JSON.stringify(logs));
-      inp.value = '';
-      render();
-
-      var stats = localStats(logs);
-      out.innerText = (stats ? stats + '\n\n' : '') + '🤖 Monela yorumluyor...';
-
-      try {
-        var p = 'Sen Monela AI adında samimi, zeki bir kişisel asistansın. Kullanıcı az önce şu veriyi girdi: "' + v + '". Geçmiş kayıtları: ' + JSON.stringify(logs.slice(0, 5)) + '. Bu yeni veriyi 2-3 cümleyle samimi ve motive edici şekilde Türkçe analiz et.';
-        var aiText = await askFreeAI(p);
-        out.innerText = (stats ? '📊 Sayısal Özet:\n' + stats + '\n\n' : '') + '💬 Monela Yorumu:\n' + aiText;
-      } catch (e) {
-        out.innerText = stats ? '📊 Sayısal Özet:\n' + stats : '📌 "' + v + '" hafızaya kaydedildi!';
-      }
-    }
-
-    async function analyzeAll() {
-      if (logs.length === 0) { out.innerText = "Önce veri gir!"; return; }
-      var stats = localStats(logs);
-      out.innerText = (stats ? '📊 Genel İstatistiklerin:\n' + stats + '\n\n' : '') + '🤖 Tüm geçmişin yapay zeka ile analiz ediliyor...';
-      try {
-        var p = 'Sen Monela AI sın. Kullanıcının tüm kayıtları: ' + JSON.stringify(logs) + '. Bu kayıtlardaki spor, uyku, ders, adım veya harcama verilerini değerlendirip kullanıcıya 3 kısa maddede Türkçe gelişim analizi yap.';
-        var aiText = await askFreeAI(p);
-        out.innerText = (stats ? '📊 Genel İstatistiklerin:\n' + stats + '\n\n' : '') + '💬 Monela Genel Analizi:\n' + aiText;
-      } catch (e) {
-        out.innerText = stats || 'Kayıtların incelendi, düzenli veri girmeye devam et!';
-      }
-    }
-
-    function render() {
-      document.getElementById('cnt').innerText = logs.length;
-      var html = '';
-      for (var i = 0; i < logs.length; i++) {
-        html += '<div class="item"><span><b>' + logs[i].date + ':</b> ' + logs[i].text + '</span><span style="color:#ef4444;padding:4px 8px;cursor:pointer;" onclick="del(' + i + ')">✕</span></div>';
-      }
-      document.getElementById('logs').innerHTML = html;
-    }
-
-    function del(i) {
-      logs.splice(i, 1);
-      localStorage.setItem('monela_logs', JSON.stringify(logs));
-      render();
-    }
-  </script>
+<h1>Monela AI</h1>
+<div class="sub">Dokun & Konuş — Hedef Odaklı Analistin</div>
+<div class="card">
+<div class="ch"><h3>🎯 Hedef & İlerleme</h3><button type="button" class="eb" id="tg">⚙️ Ayarla</button></div>
+<div class="gr"><div class="gi"><span>📚 Soru Hedefi</span><span id="tq">0/100 (%0)</span></div><div class="bb"><div class="bf fq" id="bq" style="width:0%"></div></div></div>
+<div class="gr"><div class="gi"><span>💪 Spor Hedefi</span><span id="ts">0/2 sa (%0)</span></div><div class="bb"><div class="bf fs" id="bs" style="width:0%"></div></div></div>
+<div class="gr"><div class="gi"><span>💸 Bütçe Limiti</span><span id="tm">0/500 TL (%0)</span></div><div class="bb"><div class="bf fm" id="bm" style="width:0%"></div></div></div>
+<div class="gf" id="gf">
+<input type="number" id="iq" placeholder="Soru"/><input type="number" id="is" placeholder="Spor"/><input type="number" id="im" placeholder="Bütçe"/>
+<button type="button" id="sg">Kaydet</button>
+</div>
+</div>
+<div class="grid">
+<button type="button" class="qb" id="b1">📚 Ders Verisi Gir</button>
+<button type="button" class="qb" id="b2">💪 Spor / Aktivite</button>
+<button type="button" class="qb" id="b3">💸 Harcama Gir</button>
+<button type="button" class="qb" id="b4">📊 Geçmişi Analiz Et</button>
+</div>
+<div class="box">
+<textarea id="inp" placeholder="Sesle konuş veya veri yaz..."></textarea>
+<div class="act"><button type="button" class="btn mic" id="mb">🎙️ Konuş</button><button type="button" class="btn send" id="sb">Kaydet & Analiz Et</button></div>
+</div>
+<div class="card"><div class="ch"><h3>✨ Monela Analizi</h3></div><div id="out">Verini gir, hedeflerinin doluşunu izle!</div></div>
+<div class="card"><div class="ch"><h3>🧠 Hafıza (<span id="cnt">0</span>)</h3></div><div id="logs"></div></div>
+<script>
+var logs=JSON.parse(localStorage.getItem('monela_logs')||'[]'),goals=JSON.parse(localStorage.getItem('monela_goals')||'{"q":100,"s":2,"m":500}'),out=document.getElementById('out'),inp=document.getElementById('inp'),gf=document.getElementById('gf');
+render();
+document.getElementById('tg').onclick=function(){gf.style.display=gf.style.display==='flex'?'none':'flex';document.getElementById('iq').value=goals.q;document.getElementById('is').value=goals.s;document.getElementById('im').value=goals.m;};
+document.getElementById('sg').onclick=function(){goals.q=+document.getElementById('iq').value||100;goals.s=+document.getElementById('is').value||2;goals.m=+document.getElementById('im').value||500;localStorage.setItem('monela_goals',JSON.stringify(goals));gf.style.display='none';render();out.innerText='🎯 Hedefler güncellendi!';};
+document.getElementById('b1').onclick=function(){inp.value='Bugün Matematikten 40 soru çözdüm, 6 yanlışım var.';};
+document.getElementById('b2').onclick=function(){inp.value='Bugün 2 saat spor yaptım.';};
+document.getElementById('b3').onclick=function(){inp.value='Bugün yemek için 250 TL harcadım.';};
+document.getElementById('b4').onclick=analyzeAll;document.getElementById('sb').onclick=saveData;document.getElementById('mb').onclick=voice;
+function voice(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert("Desteklenmiyor");var r=new SR();r.lang='tr-TR';document.getElementById('mb').innerText="Dinliyor...";r.onresult=function(e){inp.value=e.results[0][0].transcript;};r.onend=function(){document.getElementById('mb').innerText="🎙️ Konuş";};r.start();}
+function calc(l){var q=0,w=0,m=0,s=0,sp=0;for(var i=0;i<l.length;i++){var t=l[i].text.toLowerCase();if(t.match(/(\d+)\s*soru/))q+=+RegExp.$1;if(t.match(/(\d+)\s*yanlış/))w+=+RegExp.$1;if(t.match(/(\d+)\s*(tl|lira)/))m+=+RegExp.$1;if(t.match(/(\d+)\s*adım/))s+=+RegExp.$1;if(t.match(/(\d+(?:[.,]\d+)?)\s*saat\s*spor/))sp+=parseFloat(RegExp.$1.replace(',','.'));}return{q:q,w:w,m:m,s:s,sp:sp};}
+function summ(t){var a=[];if(t.q)a.push('📚 Ders: '+t.q+' soru, '+t.w+' yanlış ('+(t.q-t.w-t.w*.25).toFixed(2)+' net)');if(t.sp)a.push('💪 Spor: '+t.sp+' saat');if(t.m)a.push('💸 Harcama: '+t.m+' TL'+(t.m>goals.m?' ⚠️':''));if(t.s)a.push('👟 Adım: '+t.s);return a.join('\n');}
+async function ai(p){var r=await fetch('https://pollinations.ai');if(!r.ok)throw 1;return await r.text();}
+async function saveData(){var v=inp.value.trim();if(!v)return;var d=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});logs.unshift({date:d,text:v});localStorage.setItem('monela_logs',JSON.stringify(logs));inp.value='';render();var st=summ(calc(logs));out.innerText=(st?st+'\n\n':'')+'🤖 Yorumlanıyor...';try{var res=await ai('Sen Monela AI sın. Veri: "'+v+'". Geçmiş: '+JSON.stringify(logs.slice(0,3))+'. 2 cümle Türkçe analiz et.');out.innerText=(st?'📊 Özet:\n'+st+'\n\n':'')+'💬 Monela:\n'+res;}catch(e){out.innerText=st||'📌 Kaydedildi!';}}
+async function analyzeAll(){if(!logs.length)return out.innerText="Önce veri gir!";var st=summ(calc(logs));out.innerText=(st?st+'\n\n':'')+'🤖 Analiz ediliyor...';try{var res=await ai('Sen Monela AI sın. Veriler: '+JSON.stringify(logs)+'. 3 kısa maddede Türkçe analiz et.');out.innerText=(st?'📊 Özet:\n'+st+'\n\n':'')+'💬 Monela:\n'+res;}catch(e){out.innerText=st||'İncelendi!';}}
+function render(){var t=calc(logs),pq=Math.min(100,Math.round(t.q/goals.q*100)),ps=Math.min(100,Math.round(t.sp/goals.s*100)),pm=Math.min(100,Math.round(t.m/goals.m*100));document.getElementById('tq').innerText=t.q+'/'+goals.q+' (%'+pq+')';document.getElementById('bq').style.width=pq+'%';document.getElementById('ts').innerText=t.sp+'/'+goals.s+' sa (%'+ps+')';document.getElementById('bs').style.width=ps+'%';document.getElementById('tm').innerText=t.m+'/'+goals.m+' TL (%'+pm+')';document.getElementById('bm').style.width=pm+'%';document.getElementById('bm').style.background=t.m>goals.m?'#ef4444':'linear-gradient(90deg,#fbbf24,#f59e0b)';document.getElementById('cnt').innerText=logs.length;document.getElementById('logs').innerHTML=logs.map(function(x,i){return'<div class="it"><span><b>'+x.date+':</b> '+x.text+'</span><span style="color:#ef4444" onclick="del('+i+')">✕</span></div>';}).join('');}
+function del(i){logs.splice(i,1);localStorage.setItem('monela_logs',JSON.stringify(logs));render();}
+</script>
 </body>
 </html>
