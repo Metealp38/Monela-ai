@@ -4,11 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Monela AI</title>
-    <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <meta name="theme-color" content="#0f172a" />
-  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
-
+  <link id="dyn-icon" rel="icon" type="image/png" />
+  <link id="dyn-manifest" rel="manifest" />
+  <script>
+    (function() {
+      var c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 512, 512);
+      var g = ctx.createLinearGradient(0, 0, 512, 512);
+      g.addColorStop(0, '#22d3ee'); g.addColorStop(1, '#6366f1');
+      ctx.strokeStyle = g; ctx.lineWidth = 52; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(130, 370); ctx.lineTo(130, 145); ctx.lineTo(256, 285); ctx.lineTo(382, 145); ctx.lineTo(382, 370); ctx.stroke();
+      ctx.fillStyle = '#22d3ee'; ctx.beginPath(); ctx.arc(256, 105, 24, 0, Math.PI * 2); ctx.fill();
+      var png = c.toDataURL('image/png');
+      document.getElementById('dyn-icon').href = png;
+      var m = {
+        name: "Monela AI", short_name: "Monela AI",
+        start_url: location.href, display: "standalone",
+        background_color: "#0f172a", theme_color: "#0f172a",
+        icons: [{ src: png, sizes: "512x512", type: "image/png" }]
+      };
+      document.getElementById('dyn-manifest').href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(m));
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+    })();
+  </script>
   <style>
     * { box-sizing: border-box; font-family: sans-serif; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; background: #0f172a; color: #f8fafc; padding: 14px; max-width: 480px; margin-inline: auto; }
@@ -117,7 +137,7 @@
       out.innerText = (stats ? stats + '\n\n' : '') + '🤖 Monela yorumluyor...';
 
       try {
-        var p = 'Sen Monela AI adında samimi, zeki bir kişisel asistansın. Kullanıcı az önce şu veriyi girdi: "' + v + '". Geçmiş kayıtları: ' + JSON.stringify(logs.slice(0, 5)) + '. Bu yeni veriyi (spor, ders, uyku, harcama vb. ne olursa olsun) 2-3 cümleyle samimi ve motive edici şekilde Türkçe analiz et.';
+        var p = 'Sen Monela AI adında samimi, zeki bir kişisel asistansın. Kullanıcı az önce şu veriyi girdi: "' + v + '". Geçmiş kayıtları: ' + JSON.stringify(logs.slice(0, 5)) + '. Bu yeni veriyi 2-3 cümleyle samimi ve motive edici şekilde Türkçe analiz et.';
         var aiText = await askFreeAI(p);
         out.innerText = (stats ? '📊 Sayısal Özet:\n' + stats + '\n\n' : '') + '💬 Monela Yorumu:\n' + aiText;
       } catch (e) {
